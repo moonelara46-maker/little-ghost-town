@@ -38,24 +38,8 @@ button{font:inherit;cursor:pointer;color:inherit;border:0}.shell{max-width:1180p
 <section class="page" id="eventos"><div class="section-head"><div><h2>🎉 Calendario mágico</h2><p>Celebraciones para que el pueblo siempre tenga algo especial.</p></div></div><div class="grid"><article class="card"><h3>❄️ Festival de Nieve</h3><p>Copos brillantes y esculturas de hielo.</p></article><article class="card"><h3>🍪 Día de las Galletitas</h3><p>Cookie prepara recetas y una búsqueda del tesoro.</p></article><article class="card"><h3>👻 Noche Fantasma</h3><p>Linternas, disfraces y misterios bajo la luna.</p></article></div></section>
 </main><div class="footer">✦ Little Ghost Town · Un mundo de fantasmas, amistad y magia ✦<br>Prototipo inicial · El guardado es local en este navegador.</div></div><div class="toast" id="toast"></div>
 <script>
-const kinds={
-classic:{name:"Fantasma Clásico",emoji:"💗",desc:"Amable y protector. Poder: Aura de Afecto.",rarity:"Común",element:"Magia"},
-classic:{name:"Fantasma Zorro",emoji:"🦊",desc:"Muy astuto y cauteloso. Poder: Sigilo total.",rarity:"Común",element:"Fuego},
-bat:{name:"Fantasma Murciélago",emoji:"🦇",desc:"Curioso y aventurero. Poder: Vuelo Nocturno.",rarity:"Poco común",element:"Sombra"},
-snow:{name:"Fantasma de Nieve",emoji:"❄️",desc:"Tranquilo y sensible. Poder: Magia de Hielo.",rarity:"Común",element:"Hielo"},
-cat:{name:"Fantasma Gato",emoji:"🐱",desc:"Juguetón y cariñoso. Poder: Ilusiones.",rarity:"Poco común",element:"Ilusión"},
-star:{name:"Fantasma Estrella",emoji:"🌟",desc:"Creativo y soñador. Poder: Polvo Estelar.",rarity:"Raro",element:"Cosmos"},
-shadow:{name:"Fantasma Sombra",emoji:"🌙",desc:"Misterioso e independiente. Poder: Manipular Sombras.",rarity:"Raro",element:"Sombra"},
-fire:{name:"Fantasma Chispa",emoji:"🔥",desc:"Valiente y vivaz. Poder: Llamita Protectora.",rarity:"Común",element:"Fuego"},
-forest:{name:"Fantasma Musguito",emoji:"🍃",desc:"Paciente y amable. Poder: Brote Curativo.",rarity:"Poco común",element:"Naturaleza"},
-moon:{name:"Fantasma Lunita",emoji:"🌜",desc:"Soñadora y serena. Poder: Brillo Lunar.",rarity:"Raro",element:"Luna"},
-candy:{name:"Fantasma Dulcita",emoji:"🍬",desc:"Alegre y traviesa. Poder: Lluvia de Confeti.",rarity:"Poco común",element:"Caramelo"},
-sea:{name:"Fantasma Burbuja",emoji:"🫧",desc:"Juguetón y libre. Poder: Burbuja Acuática.",rarity:"Poco común",element:"Agua"},
-crystal:{name:"Fantasma Cristal",emoji:"💎",desc:"Reservado y brillante. Poder: Escudo Prismático.",rarity:"Épico",element:"Cristal"}
-};
-const eggPools={glacial:["snow","crystal"],encantado:["classic","cat","candy"],estelar:["star","moon","shadow"],silvestre:["forest","sea","bat"]};
-const zones={plaza:["Plaza del Pueblo","Cookie y Crumbs saludan a todos los visitantes.","🏘️"],bosque:["Bosque Susurrante","Las hojas esconden huellas pequeñitas.","🌲"],cueva:["Cueva Cristalina","El aire es frío y los cristales brillan.","💎"],lago:["Lago de los Susurros","Burbujas misteriosas suben desde el agua.","🫧"],observatorio:["Observatorio Lunar","Las estrellas parecen estar muy cerca.","🌙"],cementerio:["Jardín de las Almas","Flores luminosas crecen entre las lápidas antiguas.","🕯️"],castillo:["Castillo de Sombras","Una puerta secreta se esconde entre las torres.","🏰"],cafe:["Cookie Café","Huele a galletas recién horneadas.","🍪"]};
-const 
+const kinds={classic:["Fantasma Clásico","💗","Un espíritu amable y protector. Su poder inicial es el Aura de Afecto."],bat:["Fantasma Murciélago","🦇","Un espíritu curioso y aventurero. Su poder inicial es el Vuelo Nocturno."],snow:["Fantasma de Nieve","❄️","Un espíritu tranquilo y sensible. Su poder inicial es la Magia de Hielo."],cat:["Fantasma Gato","🐱","Un espíritu juguetón y cariñoso. Su poder inicial son las Ilusiones."],star:["Fantasma Estrella","🌟","Un espíritu creativo y soñador. Su poder inicial es el Polvo Estelar."],shadow:["Fantasma Sombra","🌙","Un espíritu misterioso e independiente. Su poder inicial es Manipular Sombras."]};
+let ghost=null;
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 document.querySelectorAll('.choice button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-q="'+b.dataset.q+'"]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));
